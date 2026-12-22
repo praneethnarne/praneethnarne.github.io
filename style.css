@@ -14,9 +14,7 @@ a { color:inherit; text-underline-offset:.2em }
 .bar a:hover { text-decoration:underline }
 .bar nav { display:flex; gap:18px }
 .bar { position:fixed; inset:0 0 auto }
-.bar .bar-name { visibility:hidden }
-.js .bar:not(.solid) { background:none; color:#111 }
-.bar.solid .bar-name { visibility:visible; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.bar .bar-name { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 
 h1,h2,.mail { font-weight:700; letter-spacing:-.035em; line-height:.95; overflow-wrap:anywhere }
 /* --name-w and --mail-w are text widths in ems and --name-n is the word count, set by build.py so names always fit */

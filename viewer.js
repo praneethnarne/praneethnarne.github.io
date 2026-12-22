@@ -1,9 +1,3 @@
-// The menu is see-through over the opening photo and turns solid white below it.
-document.documentElement.classList.add('js');
-const bar = document.querySelector('.bar');
-new IntersectionObserver(([e]) => bar.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-60px 0px 0px' })
-  .observe(document.querySelector('.hero'));
-
 // Full-screen photo viewer. Without JavaScript each photo still opens as a plain link.
 const links = [...document.querySelectorAll('.ph')];
 const box = document.getElementById('viewer');
