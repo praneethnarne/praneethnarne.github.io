@@ -77,14 +77,15 @@ button:hover { text-decoration:underline; text-underline-offset:.2em }
   .ph { position:absolute; left:var(--x); top:var(--y); width:var(--w) }
   .ph img { width:100%; max-height:none }
   .band { position:relative; padding:72px var(--side) }
-  dl { grid-template-columns:repeat(6,auto); gap:28px 20px }
+  dl { grid-template-columns:repeat(5,auto); gap:28px 20px }
   dd { font-size:clamp(17px,1.6vw,24px); letter-spacing:-.02em }
   .get { justify-content:flex-start; margin-top:20px }
   .say { padding:120px var(--side) 0 }
   .contact { margin-top:120px; padding:96px var(--side) 72px }
 }
 @media (min-width:1000px) {  /* the links fill the empty last place in the stats */
-  .get { position:absolute; right:var(--side); bottom:72px; display:grid; gap:4px; margin:0 }
+  dl { grid-template-columns:repeat(4,auto) 148px }
+  .get { position:absolute; right:var(--side); width:148px; bottom:72px; display:grid; gap:4px; margin:0 }
   .get a { padding:2px 0 }
 }
 /* Landscape screens: the whole frame shows, so the name goes on the clear wall to the left. */
