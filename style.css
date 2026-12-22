@@ -67,6 +67,13 @@ button:hover { text-decoration:underline; text-underline-offset:.2em }
   .about dl { margin-top:6px }
   .contact { margin-top:140px; padding-top:96px }
 }
+/* Computers: more photos per row, and no row taller than the window, so every photo shows whole. */
+@media (min-width:1000px) {
+  .photos { display:flex; flex-wrap:wrap; justify-content:space-between; row-gap:var(--gap) }
+  .photos, #work h2 { max-width:max(640px, (100vh - 96px)*var(--fit)); margin-inline:auto }
+  .row { display:contents }
+  .row a { width:calc((100% - var(--g)*var(--gap))*var(--w) - .1px) }
+}
 /* Landscape screens: the whole frame shows, so the name goes on the clear wall to the left. */
 @media (min-aspect-ratio:4/3) {
   .hero-text { left:11vw; right:auto; width:26vw; top:auto; bottom:22vw }
