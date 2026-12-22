@@ -5,7 +5,7 @@ new IntersectionObserver(([e]) => bar.classList.toggle('solid', !e.isIntersectin
   .observe(document.querySelector('.hero'));
 
 // Full-screen photo viewer. Without JavaScript each photo still opens as a plain link.
-const links = [...document.querySelectorAll('.photos a')];
+const links = [...document.querySelectorAll('.row a')];
 const box = document.getElementById('viewer');
 const img = box.querySelector('img');
 const count = box.querySelector('span');
