@@ -40,19 +40,21 @@ main { display:flex; flex-direction:column }
 dl { display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:18px 12px }
 dt { color:var(--soft); font-size:14px }
 dd { font-size:15px; font-weight:700 }
-.get { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 24px; margin-top:12px }
+.get { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 24px; margin-top:20px }
 .get a { padding:10px 0; font-size:15px }
-.bar .to-work, .book .long { display:none }  /* phones: the photos are one swipe away, so the room goes to a booking button */
-.bar .book { padding:7px 14px; background:var(--ink); color:var(--paper); font-weight:700; position:relative }
-.bar .book::after { content:""; position:absolute; inset:-6px 0 }  /* a taller area to tap */
-@media (max-width:359px) { .bar a[href="#stats"] { display:none } }  /* very small phones: keeps the full name in the menu */
+.get .card { padding:11px 16px; background:var(--ink); color:var(--paper); font-weight:700; text-decoration:none; white-space:nowrap }
+.get .card:hover { background:#fff; text-decoration:underline }
+.bar .to-work, .bar .to-stats { display:none }  /* phones: the stats and photos are one swipe away, so the room goes to the comp card and contact */
+.bar .to-contact { padding:7px 14px; background:var(--ink); color:var(--paper); font-weight:700; position:relative }
+.bar .to-contact::after { content:""; position:absolute; inset:-6px 0 }  /* a taller area to tap */
+@media (max-width:359px) { .bar .to-card { display:none } }  /* very small phones: keeps the full name in the menu */
 .say p { max-width:22em; font-size:clamp(1.6rem,3.2vw,3rem); font-weight:700; line-height:1.15; letter-spacing:-.03em; text-wrap:balance }
 
-.contact { margin-top:72px; padding:64px var(--pad) 72px; background:#f3f1ec; color:#111 }
-.contact h2 { font-size:17px; letter-spacing:0; margin-bottom:24px }
+.contact { margin-top:72px; padding:64px var(--pad) 72px; background:#f3f1ec; color:#111; text-align:center }
+.contact h2 { font-size:17px; letter-spacing:0; margin-bottom:20px }
 .contact p { margin-top:10px }
 .contact p a { display:inline-block; padding:8px 0 }
-.mail { display:inline-block; font-size:min(max(1.5rem,5.4vw),5rem,(100vw - 2*var(--pad))/var(--mail-w)); margin-bottom:20px; text-decoration-thickness:.05em }
+.mail { display:inline-block; font-size:min(max(1.5rem,3.6vw),3.25rem,(100vw - 2*var(--pad))/var(--mail-w)); margin-bottom:20px; text-decoration-thickness:.05em }
 
 dialog { border:0; padding:0; width:100vw; height:100dvh; max-width:none; max-height:none; background:var(--paper); color:var(--ink) }
 dialog[open] { display:grid; grid-template-rows:minmax(0,1fr) auto }
@@ -71,9 +73,9 @@ button:hover { text-decoration:underline; text-underline-offset:.2em }
   main { display:block }
   .bar { padding:0 var(--side) }
   .bar nav { gap:28px }
-  .bar .to-work, .book .long { display:inline }
-  .book .short, .bar .book::after { display:none }
-  .bar .book { padding:14px 0; background:none; color:inherit; font-weight:400 }
+  .bar .to-work, .bar .to-stats { display:inline }
+  .bar .to-contact { padding:14px 0; background:none; color:inherit; font-weight:400 }
+  .bar .to-contact::after { display:none }
   .work { padding:12px var(--side) 0 }
   .w2 { padding-top:0 }
   .mosaic { display:block; position:relative; aspect-ratio:var(--shape) }
@@ -84,12 +86,15 @@ button:hover { text-decoration:underline; text-underline-offset:.2em }
   dd { font-size:clamp(17px,1.6vw,24px); letter-spacing:-.02em }
   .get { justify-content:flex-start; margin-top:20px }
   .say { padding:120px var(--side) 0 }
-  .contact { margin-top:120px; padding:96px var(--side) 72px }
+  .contact { margin-top:120px; padding:88px var(--side) 80px }
+  .contact .ways { display:flex; justify-content:center; gap:40px; margin-top:12px }  /* phone, WhatsApp and comp card on one line */
+  .contact .ways p { margin:0 }
 }
-@media (min-width:1000px) {  /* the links fill the empty last place in the stats */
-  dl { grid-template-columns:repeat(4,auto) 148px }
-  .get { position:absolute; right:var(--side); width:148px; bottom:72px; display:grid; gap:4px; margin:0 }
-  .get a { padding:2px 0 }
+@media (min-width:1000px) {  /* the button fills the empty last place in the stats */
+  dl { grid-template-columns:repeat(4,auto) 176px }
+  .get { position:absolute; right:var(--side); width:176px; bottom:72px; display:block; margin:0 }
+  .get a:not(.card) { display:none }  /* the menu above always shows Contact */
+  .get .card { display:block; padding:11px 0; text-align:center }
 }
 /* Landscape screens: the whole frame shows, so the name goes on the clear wall to the left. */
 @media (min-aspect-ratio:4/3) {
@@ -105,7 +110,7 @@ button:hover { text-decoration:underline; text-underline-offset:.2em }
 }
 /* Everything but upright screens: the photo grows with the window's height, so the wiring on the wall always stays hidden behind the menu.
    --at is where the face stands across the screen; the face is 50.3% of the way across the photo. */
-@media (min-aspect-ratio:3/4) {
+@media not all and (max-aspect-ratio:3/4) {  /* the exact opposite of the phone photo's rule in build.py, so 3:4 tablets never get both */
   .hero img { --wide:max(120vw, 230vh - 105px); top:auto; right:auto; left:calc(var(--at, 50vw) - .503*var(--wide)); width:var(--wide); max-width:none; height:auto; aspect-ratio:4/3 }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
