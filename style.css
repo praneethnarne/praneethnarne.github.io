@@ -23,7 +23,7 @@ h1,h2,.mail { font-weight:700; letter-spacing:-.035em; line-height:.95; overflow
 h2 { font-size:clamp(2.25rem,6vw,4.5rem); margin-bottom:20px }
 section { padding:72px var(--pad) 0 }
 .hero { position:relative; height:100vh; height:100svh; padding:0; overflow:hidden; background:#8b8a70 }
-.hero img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:50% 100% }
+.hero img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:36% 100% }
 /* Upright screens: the name sits on the bare wall between the ceiling and the light. */
 .hero-text { position:absolute; z-index:1; left:var(--pad); right:var(--pad); top:12.8svh }
 h1 { font-size:min((100vw - 2*var(--pad))/var(--name-w), 10svh/var(--name-n)) }
@@ -71,6 +71,8 @@ button:hover { text-decoration:underline; text-underline-offset:.2em }
 @media (min-aspect-ratio:4/3) {
   .hero-text { left:11vw; right:auto; width:26vw; top:auto; bottom:22vw }
   h1 { font-size:min(26vw/var(--name-w), 24svh/var(--name-n)) }
+  /* Slightly enlarged, so the model stands right of centre, clear of the name. */
+  .hero img { inset:auto auto min(0px, 100vh - 47.5vw - 56px) -1.7vw; width:120%; max-width:none; height:120% } /* min(): keeps the menu above the dark window on wide screens */
 }
-@media (min-aspect-ratio:3/4) and (max-aspect-ratio:4/3) { .hero img { object-position:54% 100% } }
+@media (min-aspect-ratio:3/4) and (max-aspect-ratio:4/3) { .hero img { object-position:40% 100% } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
