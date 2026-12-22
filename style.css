@@ -12,7 +12,7 @@ a { color:inherit; text-underline-offset:.2em }
 .bar { z-index:2; display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:52px; padding:0 var(--pad); background:var(--paper) }
 .bar a { text-decoration:none; padding:14px 0; font-size:15px }
 .bar a:hover { text-decoration:underline }
-.bar nav { display:flex; gap:18px }
+.bar nav { display:flex; align-items:center; gap:18px }
 .bar { position:fixed; inset:0 0 auto }
 .bar .bar-name { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 
@@ -21,8 +21,8 @@ h1,h2,.mail { font-weight:700; letter-spacing:-.035em; line-height:.95; overflow
 h2 { font-size:clamp(2.25rem,6vw,4.5rem); margin-bottom:20px }
 section { padding:72px var(--pad) 0 }
 .hero { position:relative; height:100vh; height:100svh; padding:0; overflow:hidden; background:#8b8a70; color:#111 }
-.hero img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:36% 100%; background:36% 100%/cover no-repeat }  /* the background is the blurred preview: keep both positions the same */
-/* Upright screens: the name sits on the bare wall between the ceiling and the light. */
+.hero img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:50% 100%; background:50% 100%/cover no-repeat }  /* the background is the blurred preview: keep both positions the same */
+/* Squarish screens: the name sits on the bare wall between the ceiling and the light. */
 .hero-text { position:absolute; z-index:1; left:var(--pad); right:var(--pad); top:12.8svh }
 h1 { font-size:min((100vw - 2*var(--pad))/var(--name-w), 10svh/var(--name-n)) }
 .hero p { margin-top:8px }
@@ -42,7 +42,10 @@ dt { color:var(--soft); font-size:14px }
 dd { font-size:15px; font-weight:700 }
 .get { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 24px; margin-top:12px }
 .get a { padding:10px 0; font-size:15px }
-.bar .book { display:none }
+.bar .to-work, .book .long { display:none }  /* phones: the photos are one swipe away, so the room goes to a booking button */
+.bar .book { padding:7px 14px; background:var(--ink); color:var(--paper); font-weight:700; position:relative }
+.bar .book::after { content:""; position:absolute; inset:-6px 0 }  /* a taller area to tap */
+@media (max-width:359px) { .bar a[href="#stats"] { display:none } }  /* very small phones: keeps the full name in the menu */
 .say p { max-width:22em; font-size:clamp(1.6rem,3.2vw,3rem); font-weight:700; line-height:1.15; letter-spacing:-.03em; text-wrap:balance }
 
 .contact { margin-top:72px; padding:64px var(--pad) 72px; background:#f3f1ec; color:#111 }
@@ -68,7 +71,9 @@ button:hover { text-decoration:underline; text-underline-offset:.2em }
   main { display:block }
   .bar { padding:0 var(--side) }
   .bar nav { gap:28px }
-  .bar .book { display:inline }
+  .bar .to-work, .book .long { display:inline }
+  .book .short, .bar .book::after { display:none }
+  .bar .book { padding:14px 0; background:none; color:inherit; font-weight:400 }
   .work { padding:12px var(--side) 0 }
   .w2 { padding-top:0 }
   .mosaic { display:block; position:relative; aspect-ratio:var(--shape) }
@@ -90,8 +95,17 @@ button:hover { text-decoration:underline; text-underline-offset:.2em }
 @media (min-aspect-ratio:4/3) {
   .hero-text { left:11vw; right:auto; width:26vw; top:auto; bottom:22vw }
   h1 { font-size:min(26vw/var(--name-w), 24svh/var(--name-n)) }
-  /* Slightly enlarged, so the model stands right of centre, clear of the name. */
-  .hero img { inset:auto auto min(0px, 100vh - 47.5vw - 56px) -1.7vw; width:120%; max-width:none; height:120% } /* min(): keeps the menu above the dark window on wide screens */
+  .hero img { --at:58.7vw; bottom:min(0px, 100vh - 47.5vw - 56px) }  /* right of centre, clear of the name; min() keeps the menu above the dark window on wide screens */
 }
-@media (min-aspect-ratio:3/4) and (max-aspect-ratio:4/3) { .hero img { object-position:40% 100%; background-position:40% 100% } }
+/* Upright and squarish screens: a close crop, with the model and the name centred, the name in white on the dark window above the head. */
+@media not all and (min-aspect-ratio:4/3) {
+  .hero { background:#2a2219; color:var(--ink) }
+  .hero-text { top:18.5svh; text-align:center }
+  .hero p { margin-top:4px }
+}
+/* Everything but upright screens: the photo grows with the window's height, so the wiring on the wall always stays hidden behind the menu.
+   --at is where the face stands across the screen; the face is 50.3% of the way across the photo. */
+@media (min-aspect-ratio:3/4) {
+  .hero img { --wide:max(120vw, 230vh - 105px); top:auto; right:auto; left:calc(var(--at, 50vw) - .503*var(--wide)); width:var(--wide); max-width:none; height:auto; aspect-ratio:4/3 }
+}
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
