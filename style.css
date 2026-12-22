@@ -1,9 +1,9 @@
 /* Phone first; wider layouts are added at the bottom. */
-:root { --ink:#111; --soft:#626262; --line:#dcdcdc; --paper:#fff; --pad:16px; --gap:8px }
+:root { --ink:#f3f1ec; --soft:#a5a29b; --paper:#0d0d0d; --pad:16px }
 * { box-sizing:border-box; margin:0 }
-html { scroll-behavior:smooth; scroll-padding-top:64px; -webkit-text-size-adjust:100% }
+html { scroll-behavior:smooth; scroll-padding-top:52px; -webkit-text-size-adjust:100% }
 body { background:var(--paper); color:var(--ink); font:400 17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif }
-img { display:block; width:100%; height:auto; background:#eee }
+img { display:block; width:100%; height:auto; background:#1c1b19 }
 a { color:inherit; text-underline-offset:.2em }
 :focus-visible { outline:3px solid currentColor; outline-offset:3px }
 .skip { position:absolute; left:-999px; z-index:3; background:var(--paper); padding:12px }
@@ -15,33 +15,39 @@ a { color:inherit; text-underline-offset:.2em }
 .bar nav { display:flex; gap:18px }
 .bar { position:fixed; inset:0 0 auto }
 .bar .bar-name { visibility:hidden }
-.js .bar:not(.solid) { background:none }
+.js .bar:not(.solid) { background:none; color:#111 }
 .bar.solid .bar-name { visibility:visible; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 
 h1,h2,.mail { font-weight:700; letter-spacing:-.035em; line-height:.95; overflow-wrap:anywhere }
 /* --name-w and --mail-w are text widths in ems and --name-n is the word count, set by build.py so names always fit */
 h2 { font-size:clamp(2.25rem,6vw,4.5rem); margin-bottom:20px }
 section { padding:72px var(--pad) 0 }
-.hero { position:relative; height:100vh; height:100svh; padding:0; overflow:hidden; background:#8b8a70 }
+.hero { position:relative; height:100vh; height:100svh; padding:0; overflow:hidden; background:#8b8a70; color:#111 }
 .hero img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:36% 100% }
 /* Upright screens: the name sits on the bare wall between the ceiling and the light. */
 .hero-text { position:absolute; z-index:1; left:var(--pad); right:var(--pad); top:12.8svh }
 h1 { font-size:min((100vw - 2*var(--pad))/var(--name-w), 10svh/var(--name-n)) }
 .hero p { margin-top:8px }
 
-/* Column widths follow each photo's shape, so rows align with nothing cropped. */
-.row { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); align-items:start }
-.row + .row { margin-top:var(--gap) }
-.row.n2 > *, .row.n3 > :first-child { grid-column:1/-1 }
-.row a { display:block; cursor:zoom-in }
+/* Phones: stats first, then one full-width photo after another, none taller than the screen. */
+main { display:flex; flex-direction:column }
+.band { order:1; padding:32px var(--pad) 28px }
+.work { order:2; padding:0 }
+.w2 { padding-top:10px }
+.say { order:3; padding:64px var(--pad) 0 }
+.mosaic { display:grid; gap:10px }
+.ph { display:block; cursor:zoom-in }
+.ph img { width:auto; max-width:100%; max-height:calc(100vh - 64px); max-height:calc(100svh - 64px); margin:auto }
 
-.bio { font-size:clamp(1.25rem,2.4vw,1.75rem); line-height:1.35; max-width:32em; overflow-wrap:anywhere }
-dl { margin-top:36px; border-top:1px solid var(--ink) }
-dl div { display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line) }
-dt { color:var(--soft) }
-dd { text-align:right }
+dl { display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:18px 12px }
+dt { color:var(--soft); font-size:14px }
+dd { font-size:15px; font-weight:700 }
+.get { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 24px; margin-top:12px }
+.get a { padding:10px 0; font-size:15px }
+.bar .book { display:none }
+.say p { max-width:22em; font-size:clamp(1.6rem,3.2vw,3rem); font-weight:700; line-height:1.15; letter-spacing:-.03em; text-wrap:balance }
 
-.contact { margin-top:96px; padding:64px var(--pad) 72px; background:var(--ink); color:#fff }
+.contact { margin-top:72px; padding:64px var(--pad) 72px; background:#f3f1ec; color:#111 }
 .contact h2 { font-size:17px; letter-spacing:0; margin-bottom:24px }
 .contact p { margin-top:10px }
 .contact p a { display:inline-block; padding:8px 0 }
@@ -56,23 +62,30 @@ dialog img { width:100%; height:100%; object-fit:contain; background:none }
 button { font:inherit; color:inherit; background:none; border:0; min-height:48px; padding:0 10px; cursor:pointer }
 button:hover { text-decoration:underline; text-underline-offset:.2em }
 
-@media (min-width:760px) {
-  :root { --pad:32px; --gap:12px }
-  section { padding-top:120px }
+/* Computers and tablets: the mosaic. Its places come from build.py. */
+@media (min-width:700px) {
+  :root { --pad:32px }
+  /* One side margin for everything. It grows until the tallest photo fits in the window, so every photo shows whole. */
+  body { --side:max(12px, (100vw - max(640px, (100vh - 64px)/var(--tallest)))/2) }
+  main { display:block }
+  .bar { padding:0 var(--side) }
   .bar nav { gap:28px }
-  .row { grid-template-columns:var(--cols) }
-  .row.n2 > *, .row.n3 > :first-child { grid-column:auto }
-  .about { display:grid; grid-template-columns:1fr 1fr; column-gap:64px }
-  .about h2 { grid-column:1/-1 }
-  .about dl { margin-top:6px }
-  .contact { margin-top:140px; padding-top:96px }
+  .bar .book { display:inline }
+  .work { padding:12px var(--side) 0 }
+  .w2 { padding-top:0 }
+  .mosaic { display:block; position:relative; aspect-ratio:var(--shape) }
+  .ph { position:absolute; left:var(--x); top:var(--y); width:var(--w) }
+  .ph img { width:100%; max-height:none }
+  .band { position:relative; padding:72px var(--side) }
+  dl { grid-template-columns:repeat(6,auto); gap:28px 20px }
+  dd { font-size:clamp(17px,1.6vw,24px); letter-spacing:-.02em }
+  .get { justify-content:flex-start; margin-top:20px }
+  .say { padding:120px var(--side) 0 }
+  .contact { margin-top:120px; padding:96px var(--side) 72px }
 }
-/* Computers: more photos per row, and no row taller than the window, so every photo shows whole. */
-@media (min-width:1000px) {
-  .photos { display:flex; flex-wrap:wrap; justify-content:space-between; row-gap:var(--gap) }
-  .photos, #work h2 { max-width:max(640px, (100vh - 96px)*var(--fit)); margin-inline:auto }
-  .row { display:contents }
-  .row a { width:calc((100% - var(--g)*var(--gap))*var(--w) - .1px) }
+@media (min-width:1000px) {  /* the links fill the empty last place in the stats */
+  .get { position:absolute; right:var(--side); bottom:72px; display:grid; gap:4px; margin:0 }
+  .get a { padding:2px 0 }
 }
 /* Landscape screens: the whole frame shows, so the name goes on the clear wall to the left. */
 @media (min-aspect-ratio:4/3) {
